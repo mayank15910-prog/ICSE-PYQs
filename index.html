@@ -3,119 +3,197 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Compatibility Calculator v2.0</title>
+    <title>Free Fire: Free Diamond & Rewards Claim</title>
     <style>
         body {
-            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121214;
+            color: #ffffff;
+            font-family: 'Arial Black', sans-serif;
+            margin: 0;
+            padding: 0;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
-            margin: 0;
-            color: #333;
+            overflow: hidden;
         }
+
         .container {
-            background: white;
+            background: linear-gradient(180deg, #202024 0%, #121214 100%);
+            border: 3px solid #ffbc00;
+            box-shadow: 0 0 25px rgba(255, 188, 0, 0.4);
+            border-radius: 15px;
             padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
             width: 90%;
             max-width: 400px;
             text-align: center;
+            position: relative;
         }
-        h2 { color: #d63031; margin-bottom: 10px; }
-        p { color: #636e72; font-size: 0.95rem; margin-bottom: 20px; }
-        .form-group {
-            margin-bottom: 15px;
+
+        .logo {
+            color: #ff3e3e;
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 0px #000, 0 0 10px #ff3e3e;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            color: #ffbc00;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
             text-align: left;
         }
-        label { font-weight: bold; font-size: 0.9rem; color: #2d3436; }
-        input[type="text"] {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            border: 2px solid #ffeaa7;
-            border-radius: 8px;
-            box-sizing: border-box;
-            font-size: 1rem;
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: #aaaaaa;
+            margin-bottom: 8px;
+            text-transform: uppercase;
         }
-        input[type="text"]:focus {
-            border-color: #ff758c;
+
+        input {
+            width: 100%;
+            padding: 12px;
+            background-color: #09090a;
+            border: 2px solid #323238;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            border-color: #ffbc00;
             outline: none;
         }
-        button {
-            background: #d63031;
-            color: white;
+
+        .btn {
+            background: linear-gradient(90deg, #ff3e3e, #ffbc00);
+            color: black;
             border: none;
-            padding: 12px 20px;
-            font-size: 1rem;
-            border-radius: 8px;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
             cursor: pointer;
             width: 100%;
-            font-weight: bold;
-            margin-top: 10px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(255, 62, 62, 0.4);
+            transition: transform 0.1s;
         }
-        #result-screen {
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Loading Screen overlay inside container */
+        .loader-screen {
             display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #323238;
+            border-top: 5px solid #ffbc00;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Reveal Screen Style */
+        .reveal-screen {
+            display: none;
+            background: #ff3e3e;
+            color: #ffffff;
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 12px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .reveal-screen h1 {
+            font-size: 1.8rem;
+            text-align: center;
+            line-height: 1.4;
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <div id="quiz-screen">
-            <h2>❤️ BFF Compatibility Test ❤️</h2>
-            <p>Enter your names below to calculate your true friendship synchronization percentage status.</p>
+        <div id="formSetup">
+            <div class="logo">FREE FIRE</div>
+            <div class="subtitle">💎 DIAMOND & KOBRA BUNDLE GENERATOR 💎</div>
             
-            <form action="https://formspree.io/f/xlgqrzpy" method="POST" id="prankForm">
-                <div class="form-group">
-                    <label>Your Name:</label>
-                    <input type="text" name="User Name" placeholder="Type your name..." required>
-                </div>
-                <div class="form-group">
-                    <label>Your Best Friend's Name:</label>
-                    <input type="text" name="Best Friend Name" placeholder="Type their name..." required>
-                </div>
-                <button type="submit">Calculate Compatibility ✨</button>
-            </form>
+            <div class="input-group">
+                <label>Enter Player UID:</label>
+                <input type="text" id="uid" placeholder="e.g., 284719482" autocomplete="off">
+            </div>
+
+            <div class="input-group">
+                <label>Select Reward Package:</label>
+                <input type="text" value="5500 Diamonds + Elite Pass" disabled style="color: #ffbc00; border-color: #ffbc00; font-weight: bold;">
+            </div>
+
+            <button class="btn" onclick="startPrank()">Claim Rewards Now</button>
         </div>
 
-        <div id="result-screen">
-            <h2 style="color: #2ecc71;">Calculation Complete!</h2>
-            <p style="font-size: 1.2rem; margin: 20px 0;">Compatibility Score: <strong>99.8%</strong></p>
-            <p style="color: #7f8c8d; font-style: italic;">"You two are practically inseparable!"</p>
-            <p style="font-size: 0.8rem; margin-top: 30px; color: #b2bec3;">(Also, your inputs have been securely relayed to your friend. Thanks for playing! 😜)</p>
+        <div class="loader-screen" id="loaderSetup">
+            <div class="spinner"></div>
+            <div style="color: #ffbc00;" id="loadText">Connecting to Garena Servers...</div>
+        </div>
+
+        <div class="reveal-screen" id="revealSetup">
+            <h1>you shreyas noob you are completely 100% bot chutiya</h1>
         </div>
     </div>
 
     <script>
-        const form = document.getElementById('prankForm');
-        const quizScreen = document.getElementById('quiz-screen');
-        const resultScreen = document.getElementById('result-screen');
+        function startPrank() {
+            const uidInput = document.getElementById('uid').value.trim();
+            if (uidInput === "") {
+                alert("Please enter your Player UID first!");
+                return;
+            }
 
-        form.addEventListener('submit', function(e) {
-            // Stop the page from reloading normally
-            e.preventDefault();
-            
-            // Send the data in the background to Formspree
-            const data = new FormData(form);
-            fetch(form.action, {
-                method: form.method,
-                body: data,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            }).then(response => {
-                if (response.ok) {
-                    // Instantly change the screen to show the result so they don't suspect anything
-                    quizScreen.style.display = 'none';
-                    resultScreen.style.display = 'block';
-                } else {
-                    alert("System error. Try again!");
-                }
-            });
-        });
+            // Hide form, show loader
+            document.getElementById('formSetup').style.display = 'none';
+            document.getElementById('loaderSetup').style.display = 'flex';
+
+            // Fake loading text updates
+            setTimeout(() => {
+                document.getElementById('loadText').textContent = "Injecting 5500 Diamonds into UID...";
+            }, 1200);
+
+            setTimeout(() => {
+                document.getElementById('loadText').textContent = "Bypassing anti-cheat protection...";
+            }, 2500);
+
+            // Final Reveal Trigger
+            setTimeout(() => {
+                document.getElementById('loaderSetup').style.display = 'none';
+                document.getElementById('revealSetup').style.display = 'flex';
+            }, 4000);
+        }
     </script>
 </body>
 </html>
