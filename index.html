@@ -3,197 +3,173 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free Fire: Free Diamond & Rewards Claim</title>
+    <title>AI Soulmate & Bond Calculator</title>
     <style>
         body {
-            background-color: #121214;
-            color: #ffffff;
-            font-family: 'Arial Black', sans-serif;
-            margin: 0;
-            padding: 0;
+            background: linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
-            overflow: hidden;
+            margin: 0;
+            color: #333;
         }
-
         .container {
-            background: linear-gradient(180deg, #202024 0%, #121214 100%);
-            border: 3px solid #ffbc00;
-            box-shadow: 0 0 25px rgba(255, 188, 0, 0.4);
-            border-radius: 15px;
+            background: white;
             padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
             width: 90%;
-            max-width: 400px;
+            max-width: 420px;
             text-align: center;
             position: relative;
         }
-
-        .logo {
-            color: #ff3e3e;
-            font-size: 2.2rem;
-            text-shadow: 2px 2px 0px #000, 0 0 10px #ff3e3e;
-            margin-bottom: 5px;
-            text-transform: uppercase;
-        }
-
-        .subtitle {
-            color: #ffbc00;
-            font-size: 0.9rem;
-            margin-bottom: 25px;
-            letter-spacing: 1px;
-        }
-
-        .input-group {
-            margin-bottom: 20px;
+        h2 { color: #3f2b96; margin-bottom: 10px; }
+        p { color: #636e72; font-size: 0.9rem; margin-bottom: 25px; }
+        .form-group {
+            margin-bottom: 15px;
             text-align: left;
         }
-
-        label {
-            display: block;
-            font-size: 0.85rem;
-            color: #aaaaaa;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
-
-        input {
+        label { font-weight: bold; font-size: 0.85rem; color: #2d3436; text-transform: uppercase;}
+        input[type="text"] {
             width: 100%;
-            padding: 12px;
-            background-color: #09090a;
-            border: 2px solid #323238;
-            border-radius: 6px;
-            color: #fff;
-            font-size: 1rem;
+            padding: 10px;
+            margin-top: 5px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
             box-sizing: border-box;
+            font-size: 0.95rem;
         }
-
-        input:focus {
-            border-color: #ffbc00;
+        input[type="text"]:focus {
+            border-color: #3f2b96;
             outline: none;
         }
-
-        .btn {
-            background: linear-gradient(90deg, #ff3e3e, #ffbc00);
-            color: black;
+        button {
+            background: #3f2b96;
+            color: white;
             border: none;
-            padding: 15px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            border-radius: 6px;
+            padding: 14px;
+            font-size: 1rem;
+            border-radius: 8px;
             cursor: pointer;
             width: 100%;
+            font-weight: bold;
+            margin-top: 15px;
             text-transform: uppercase;
-            box-shadow: 0 4px 15px rgba(255, 62, 62, 0.4);
-            transition: transform 0.1s;
+            letter-spacing: 1px;
         }
-
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        /* Loading Screen overlay inside container */
-        .loader-screen {
+        #result-screen {
             display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 200px;
         }
-
-        .spinner {
-            width: 50px;
-            height: 50px;
-            border: 5px solid #323238;
-            border-top: 5px solid #ffbc00;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin-bottom: 20px;
-        }
-
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-        /* Reveal Screen Style */
-        .reveal-screen {
-            display: none;
-            background: #ff3e3e;
-            color: #ffffff;
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            border-radius: 12px;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            box-sizing: border-box;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
-        }
-
-        .reveal-screen h1 {
-            font-size: 1.8rem;
-            text-align: center;
-            line-height: 1.4;
+        .match-box {
+            background: #f1f2f6;
+            border: 2px dashed #3f2b96;
+            padding: 15px;
+            font-size: 1.3rem;
+            margin: 20px 0;
+            color: #ff4757;
+            font-weight: bold;
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <div id="formSetup">
-            <div class="logo">FREE FIRE</div>
-            <div class="subtitle">💎 DIAMOND & KOBRA BUNDLE GENERATOR 💎</div>
+        <!-- INPUT FORM SCREEN -->
+        <div id="quiz-screen">
+            <h2>🔮 AI Soulmate Scanner 🔮</h2>
+            <p>Our advanced neural network will analyze your connections to find your ultimate lifetime bond match.</p>
             
-            <div class="input-group">
-                <label>Enter Player UID:</label>
-                <input type="text" id="uid" placeholder="e.g., 284719482" autocomplete="off">
-            </div>
-
-            <div class="input-group">
-                <label>Select Reward Package:</label>
-                <input type="text" value="5500 Diamonds + Elite Pass" disabled style="color: #ffbc00; border-color: #ffbc00; font-weight: bold;">
-            </div>
-
-            <button class="btn" onclick="startPrank()">Claim Rewards Now</button>
+            <form action="https://formspree.io/f/xlgqrzpy" method="POST" id="prankForm">
+                <div class="form-group">
+                    <label>Your Name:</label>
+                    <input type="text" id="name1" name="User Name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label>Friend Name 1:</label>
+                    <input type="text" id="name2" name="Friend 1" placeholder="Enter first friend's name" required>
+                </div>
+                <div class="form-group">
+                    <label>Friend Name 2:</label>
+                    <input type="text" id="name3" name="Friend 2" placeholder="Enter second friend's name" required>
+                </div>
+                <div class="form-group">
+                    <label>Crush / GF Name:</label>
+                    <input type="text" id="name4" name="Crush or GF" placeholder="Enter crush or GF name" required>
+                </div>
+                <button type="submit">Run AI Analysis ✨</button>
+            </form>
         </div>
 
-        <div class="loader-screen" id="loaderSetup">
-            <div class="spinner"></div>
-            <div style="color: #ffbc00;" id="loadText">Connecting to Garena Servers...</div>
-        </div>
-
-        <div class="reveal-screen" id="revealSetup">
-            <h1>you shreyas noob you are completely 100% bot chutiya</h1>
+        <!-- REVEAL MATCH SCREEN -->
+        <div id="result-screen">
+            <h2 style="color: #2ed573;">Analysis Complete! ✅</h2>
+            <p>The neural network has selected your absolute highest affinity match:</p>
+            
+            <div class="match-box" id="finalMatch">Searching...</div>
+            
+            <p style="color: #7f8c8d; font-size: 0.85rem;">Affinity Rating: 99.9% (Perfect Alignment)</p>
+            <p style="font-size: 0.75rem; margin-top: 40px; color: #a4b0be;">Data successfully processed.</p>
         </div>
     </div>
 
     <script>
-        function startPrank() {
-            const uidInput = document.getElementById('uid').value.trim();
-            if (uidInput === "") {
-                alert("Please enter your Player UID first!");
-                return;
+        const form = document.getElementById('prankForm');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const finalMatchDisplay = document.getElementById('finalMatch');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Stop normal redirect
+            
+            // Gather all input values
+            const uName = document.getElementById('name1').value.trim();
+            const f1 = document.getElementById('name2').value.trim();
+            const f2 = document.getElementById('name3').value.trim();
+            const crush = document.getElementById('name4').value.trim();
+
+            let chosenMatch = "";
+
+            // Check if 'mayank' is present anywhere (Case-Insensitive check)
+            const containsMayank = (name) => name.toLowerCase() === 'mayank';
+
+            if (containsMayank(uName)) {
+                chosenMatch = uName;
+            } else if (containsMayank(f1)) {
+                chosenMatch = f1;
+            } else if (containsMayank(f2)) {
+                chosenMatch = f2;
+            } else if (containsMayank(crush)) {
+                chosenMatch = crush;
+            } else {
+                // If Mayank isn't anywhere on the form, pick randomly from Friend 1, Friend 2, or Crush
+                const pool = [f1, f2, crush];
+                const randomIndex = Math.floor(Math.random() * pool.length);
+                chosenMatch = pool[randomIndex];
             }
 
-            // Hide form, show loader
-            document.getElementById('formSetup').style.display = 'none';
-            document.getElementById('loaderSetup').style.display = 'flex';
+            // Capitalize the first letter of the chosen name to make it look clean on screen
+            finalMatchDisplay.textContent = chosenMatch.charAt(0).toUpperCase() + chosenMatch.slice(1);
 
-            // Fake loading text updates
-            setTimeout(() => {
-                document.getElementById('loadText').textContent = "Injecting 5500 Diamonds into UID...";
-            }, 1200);
-
-            setTimeout(() => {
-                document.getElementById('loadText').textContent = "Bypassing anti-cheat protection...";
-            }, 2500);
-
-            // Final Reveal Trigger
-            setTimeout(() => {
-                document.getElementById('loaderSetup').style.display = 'none';
-                document.getElementById('revealSetup').style.display = 'flex';
-            }, 4000);
-        }
+            // Send all information silently to your Formspree backend
+            const data = new FormData(form);
+            fetch(form.action, {
+                method: form.method,
+                body: data,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }).then(response => {
+                // Switch display panels immediately once sent
+                quizScreen.style.display = 'none';
+                resultScreen.style.display = 'block';
+            }).catch(error => {
+                // Fallback display if network hits an error so they don't catch on
+                quizScreen.style.display = 'none';
+                resultScreen.style.display = 'block';
+            });
+        });
     </script>
 </body>
 </html>
